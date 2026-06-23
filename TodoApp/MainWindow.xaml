@@ -47,7 +47,7 @@
                     </Style>
                 </ListView.ItemContainerStyle>
                 <ListView.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="x:String">
                         <Grid Padding="4,8" ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -55,9 +55,10 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <CheckBox Grid.Column="0" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="サンプルTODO"
+                            <TextBlock Grid.Column="1" Text="{x:Bind}"
                                        VerticalAlignment="Center" TextWrapping="Wrap"/>
-                            <Button Grid.Column="2" Content="削除" VerticalAlignment="Center"/>
+                            <Button Grid.Column="2" Content="削除" Tag="{x:Bind}"
+                                    Click="DeleteButton_Click" VerticalAlignment="Center"/>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
