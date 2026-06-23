@@ -1,54 +1,32 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
 using TodoApp.Models;
 
 namespace TodoApp.ViewModels;
 
-public class TodoViewModel : INotifyPropertyChanged
+public partial class TodoViewModel : ObservableObject
 {
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    // [CallerMemberName] によりプロパティ名を自動取得する
-    protected void OnPropertyChanged([CallerMemberName] string? name = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
     // UIに自動通知するTODO一覧
     public ObservableCollection<TodoItem> TodoItems { get; } = new();
 
+    // [ObservableProperty] により NewTodoTitle プロパティが自動生成される
+    // [NotifyCanExecuteChangedFor] により NewTodoTitle 変化時に AddTodoCommand を再評価する
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(AddTodoCommand))]
     private string _newTodoTitle = string.Empty;
-    public string NewTodoTitle
-    {
-        get => _newTodoTitle;
-        set
-        {
-            if (_newTodoTitle == value) return;
-            _newTodoTitle = value;
-            OnPropertyChanged();  // UIに通知
-        }
-    }
 
     private int _nextId = 1;
-    public ICommand AddTodoCommand { get; }
-    public ICommand DeleteTodoCommand { get; }
 
-    public TodoViewModel()
-    {
-        // NewTodoTitle が空のときは追加コマンドを無効にする
-        AddTodoCommand = new RelayCommand(AddTodo,
-            () => !string.IsNullOrWhiteSpace(NewTodoTitle));
-        DeleteTodoCommand = new RelayCommand<TodoItem>(DeleteTodo);
-    }
-
+    [RelayCommand(CanExecute = nameof(CanAddTodo))]
     private void AddTodo()
     {
         TodoItems.Add(new TodoItem { Id = _nextId++, Title = NewTodoTitle.Trim() });
         NewTodoTitle = string.Empty;
     }
 
-    private void DeleteTodo(TodoItem? item)
-    {
-        if (item != null) TodoItems.Remove(item);
-    }
+    private bool CanAddTodo() => !string.IsNullOrWhiteSpace(NewTodoTitle);
+
+    [RelayCommand]
+    private void DeleteTodo(TodoItem item) => TodoItems.Remove(item);
 }
