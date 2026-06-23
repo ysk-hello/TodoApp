@@ -3,6 +3,7 @@
     x:Class="TodoApp.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:TodoApp.Models"
     Title="TODO アプリ">
 
     <Window.SystemBackdrop>
@@ -47,15 +48,16 @@
                     </Style>
                 </ListView.ItemContainerStyle>
                 <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="x:String">
+                    <DataTemplate x:DataType="models:TodoItem">
                         <Grid Padding="4,8" ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <CheckBox Grid.Column="0" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{x:Bind}"
+                            <CheckBox Grid.Column="0" IsChecked="{x:Bind IsCompleted}"
+                                      VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{x:Bind Title}"
                                        VerticalAlignment="Center" TextWrapping="Wrap"/>
                             <Button Grid.Column="2" Content="削除" Tag="{x:Bind}"
                                     Click="DeleteButton_Click" VerticalAlignment="Center"/>

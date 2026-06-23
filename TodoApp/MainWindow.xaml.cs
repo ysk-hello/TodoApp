@@ -1,29 +1,26 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using System.Collections.ObjectModel;
+using TodoApp.Models;
+using TodoApp.ViewModels;
 
 namespace TodoApp;
 
 public sealed partial class MainWindow : Window
 {
-    // ObservableCollectionは追加・削除をUIに自動通知する
-    private readonly ObservableCollection<string> _todoItems = new();
+    public TodoViewModel ViewModel { get; } = new TodoViewModel();
 
     public MainWindow()
     {
         this.InitializeComponent();
-        TodoListView.ItemsSource = _todoItems;
+        TodoListView.ItemsSource = ViewModel.TodoItems;
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        var title = NewTodoTextBox.Text.Trim();
-        if (string.IsNullOrEmpty(title)) return;
-
-        _todoItems.Add(title);
-        NewTodoTextBox.Text = string.Empty;
-        NewTodoTextBox.Focus(FocusState.Programmatic);
+        ViewModel.NewTodoTitle = NewTodoTextBox.Text;
+        if (ViewModel.AddTodoCommand.CanExecute(null))
+            ViewModel.AddTodoCommand.Execute(null);
     }
 
     private void NewTodoTextBox_KeyDown(object sender, KeyRoutedEventArgs e)
@@ -34,7 +31,7 @@ public sealed partial class MainWindow : Window
 
     private void DeleteButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button button && button.Tag is string title)
-            _todoItems.Remove(title);
+        if (sender is Button button && button.Tag is TodoItem item)
+            ViewModel.DeleteTodoCommand.Execute(item);
     }
 }
