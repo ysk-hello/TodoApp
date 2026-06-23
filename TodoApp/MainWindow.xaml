@@ -60,6 +60,7 @@
                             <TextBlock Grid.Column="1" Text="{x:Bind Title, Mode=OneWay}"
                                        VerticalAlignment="Center" TextWrapping="Wrap"/>
                             <Button Grid.Column="2" Content="削除" Tag="{x:Bind}"
+                                    Style="{StaticResource DeleteButtonStyle}"
                                     Click="DeleteButton_Click" VerticalAlignment="Center"/>
                         </Grid>
                     </DataTemplate>
