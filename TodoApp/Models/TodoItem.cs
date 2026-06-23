@@ -1,11 +1,12 @@
 using System;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace TodoApp.Models;
 
-public class TodoItem
+public partial class TodoItem : ObservableObject
 {
     public int Id { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public bool IsCompleted { get; set; }
+    [ObservableProperty] private string _title = string.Empty;
+    [ObservableProperty] private bool _isCompleted;
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 }
