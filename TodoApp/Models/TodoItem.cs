@@ -19,5 +19,10 @@ public partial class TodoItem : ObservableValidator
     [ObservableProperty]
     private bool _isCompleted;
 
+    [ObservableProperty]
+    private Priority _priority = Priority.Medium;
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
+
+public enum Priority { Low, Medium, High }
