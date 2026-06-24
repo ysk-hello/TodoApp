@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using TodoApp.Models;
@@ -7,9 +8,13 @@ namespace TodoApp;
 
 public sealed partial class MainWindow : Window
 {
-    public TodoViewModel ViewModel { get; } = new TodoViewModel();
+    public TodoViewModel ViewModel { get; }
 
-    public MainWindow() => this.InitializeComponent();
+    public MainWindow()
+    {
+        this.InitializeComponent();
+        ViewModel = App.Services.GetRequiredService<TodoViewModel>();
+    }
 
     // DataTemplate 内は TodoItem スコープのため ViewModel に直接アクセスできない
     // コードビハインドで DeleteTodoCommand への橋渡しを行う

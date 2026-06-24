@@ -1,20 +1,24 @@
-﻿using Microsoft.UI.Xaml;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
 
-namespace TodoApp
+namespace TodoApp;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    public static IServiceProvider Services { get; private set; } = null!;
+    private Window? _window;
+
+    public App()
     {
-        private Window? _window;
+        this.InitializeComponent();
+        var services = new ServiceCollection();
+        services.AddTodoAppServices();
+        Services = services.BuildServiceProvider();
+    }
 
-        public App()
-        {
-            InitializeComponent();
-        }
-
-        protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
-        {
-            _window = new MainWindow();
-            _window.Activate();
-        }
+    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+    {
+        _window = new MainWindow();
+        _window.Activate();
     }
 }
