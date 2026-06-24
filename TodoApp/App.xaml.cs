@@ -1,18 +1,25 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
+using NLog;
 using TodoApp.Data;
 
 namespace TodoApp;
 
 public partial class App : Application
 {
+    private static readonly Logger _logger = LogManager.GetCurrentClassLogger();
+
     public static IServiceProvider Services { get; private set; } = null!;
     private Window? _window;
 
     public App()
     {
         this.InitializeComponent();
+        LogManager.Setup().LoadConfigurationFromFile("nlog.config");
+        _logger.Info("TODOアプリを起動しました。バージョン: {Version}",
+            System.Reflection.Assembly.GetExecutingAssembly().GetName().Version);
+
         var services = new ServiceCollection();
         services.AddTodoAppServices();
         Services = services.BuildServiceProvider();
