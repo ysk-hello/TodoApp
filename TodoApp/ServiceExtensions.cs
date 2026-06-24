@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using TodoApp.Data;
 using TodoApp.ViewModels;
-// using TodoApp.Data;  // TodoDbContext を作成後に有効化
 
 namespace TodoApp;
 
@@ -9,10 +9,9 @@ public static class ServiceExtensions
 {
     public static IServiceCollection AddTodoAppServices(this IServiceCollection services)
     {
-        // TodoDbContext を作成後に、有効化する
-        // services.AddDbContext<TodoDbContext>(options =>
-        //     options.UseSqlite(GetConnectionString()),
-        //     ServiceLifetime.Transient);
+        services.AddDbContext<TodoDbContext>(options =>
+            options.UseSqlite(GetConnectionString()),
+            ServiceLifetime.Transient);
 
         services.AddSingleton<TodoViewModel>();
         return services;

@@ -1,12 +1,23 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TodoApp.Models;
 
-public partial class TodoItem : ObservableObject
+[Table("TodoItems")]
+public partial class TodoItem : ObservableValidator
 {
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
-    [ObservableProperty] private string _title = string.Empty;
-    [ObservableProperty] private bool _isCompleted;
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+    [Required]
+    [StringLength(200, MinimumLength = 1)]
+    [ObservableProperty]
+    private string _title = string.Empty;
+
+    [ObservableProperty]
+    private bool _isCompleted;
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
