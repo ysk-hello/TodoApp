@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TodoApp.Data;
+using TodoApp.Repositories;
 using TodoApp.ViewModels;
 
 namespace TodoApp;
@@ -13,6 +14,7 @@ public static class ServiceExtensions
             options.UseSqlite(GetConnectionString()),
             ServiceLifetime.Transient);
 
+        services.AddTransient<ITodoRepository, TodoRepository>();
         services.AddSingleton<TodoViewModel>();
         return services;
     }
