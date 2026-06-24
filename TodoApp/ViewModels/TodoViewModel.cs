@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Dispatching;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using TodoApp.Models;
 using TodoApp.Repositories;
 
@@ -9,7 +11,13 @@ namespace TodoApp.ViewModels;
 public partial class TodoViewModel : ObservableObject
 {
     private readonly ITodoRepository _repository;
-    public TodoViewModel(ITodoRepository repository) => _repository = repository;
+    private readonly DispatcherQueue _dispatcherQueue;
+
+    public TodoViewModel(ITodoRepository repository)
+    {
+        _repository = repository;
+        _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+    }
 
     public ObservableCollection<TodoItem> TodoItems { get; } = new();
 
@@ -23,7 +31,12 @@ public partial class TodoViewModel : ObservableObject
     {
         var items = await _repository.GetAllAsync();
         TodoItems.Clear();
-        foreach (var item in items) TodoItems.Add(item);
+        foreach (var item in items)
+        {
+            // 各 TodoItem の変更を監視（チェックボックス操作を検知するため）
+            item.PropertyChanged += OnTodoItemPropertyChanged;
+            TodoItems.Add(item);
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanAddTodo))]
@@ -32,22 +45,26 @@ public partial class TodoViewModel : ObservableObject
         var item = new TodoItem { Title = NewTodoTitle.Trim() };
         await _repository.AddAsync(item);
         await _repository.SaveChangesAsync();
+        item.PropertyChanged += OnTodoItemPropertyChanged;
         TodoItems.Add(item);
         NewTodoTitle = string.Empty;
     }
 
     private bool CanAddTodo() => !string.IsNullOrWhiteSpace(NewTodoTitle);
 
-    [RelayCommand]
-    private async Task UpdateTodoAsync(TodoItem item)
+    private async void OnTodoItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        await _repository.UpdateAsync(item);
-        await _repository.SaveChangesAsync();
+        if (e.PropertyName == nameof(TodoItem.IsCompleted) && sender is TodoItem item)
+        {
+            await _repository.UpdateAsync(item);
+            await _repository.SaveChangesAsync();
+        }
     }
 
     [RelayCommand]
     private async Task DeleteTodoAsync(TodoItem item)
     {
+        item.PropertyChanged -= OnTodoItemPropertyChanged;
         await _repository.DeleteAsync(item);
         await _repository.SaveChangesAsync();
         TodoItems.Remove(item);
