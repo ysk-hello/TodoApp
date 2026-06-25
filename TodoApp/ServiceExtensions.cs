@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TodoApp.Data;
 using TodoApp.Repositories;
+using TodoApp.Services;
 using TodoApp.ViewModels;
 
 namespace TodoApp;
@@ -15,6 +16,7 @@ public static class ServiceExtensions
             ServiceLifetime.Transient);
 
         services.AddTransient<ITodoRepository, TodoRepository>();
+        services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<TodoViewModel>();
         return services;
     }
