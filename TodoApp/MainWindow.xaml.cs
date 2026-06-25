@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using TodoApp.Views;
+using Windows.ApplicationModel.Resources;
 using Windows.Graphics;
 
 namespace TodoApp;
@@ -16,6 +17,7 @@ public sealed partial class MainWindow : Window
     {
         this.InitializeComponent();
         _appWindow = GetAppWindow();
+        Title = ResourceLoader.GetForViewIndependentUse().GetString("AppTitle");
         RestoreWindowPositionAndSize();
         _appWindow.Closing += AppWindow_Closing;
 
