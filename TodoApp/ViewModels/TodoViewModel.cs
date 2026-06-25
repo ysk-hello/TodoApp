@@ -27,10 +27,16 @@ public partial class TodoViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(AddTodoCommand))]
     private string _newTodoTitle = string.Empty;
 
+    [ObservableProperty]
+    private bool _isLoading;
+
     public async Task InitializeAsync()
     {
+        IsLoading = true;
         try
         {
+            await Task.Delay(1000);
+
             var items = await _repository.GetAllAsync();
             TodoItems.Clear();
             foreach (var item in items)
@@ -42,6 +48,7 @@ public partial class TodoViewModel : ObservableObject
             _logger.Info("TODOリスト読み込み完了: {Count}件", items.Count);
         }
         catch (Exception ex) { _logger.Error(ex, "読み込みに失敗しました"); }
+        finally { IsLoading = false; }
     }
 
     [RelayCommand(CanExecute = nameof(CanAddTodo))]
