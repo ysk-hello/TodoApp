@@ -17,7 +17,9 @@ public static class ServiceExtensions
 
         services.AddTransient<ITodoRepository, TodoRepository>();
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<AppSettings>();
         services.AddSingleton<TodoViewModel>();
+        services.AddTransient<SettingsViewModel>();
         return services;
     }
 
