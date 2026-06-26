@@ -4,10 +4,20 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="TodoApp/TodoApp.csproj">
-    <Platform Solution="*|ARM64" Project="ARM64" />
+  <Project Path="TodoApp.Tests/TodoApp.Tests.csproj" Id="5706782d-1acc-41cc-af25-52c0fdec04f1">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="*|x86" Project="x86" />
+    <Platform Solution="Debug|ARM64" Project="x64" />
+    <Platform Solution="Release|ARM64" Project="ARM64" />
+    <Build Solution="*|x86" Project="false" />
+    <Build Solution="Release|ARM64" Project="false" />
+    <Build Solution="Release|x64" Project="false" />
+  </Project>
+  <Project Path="TodoApp/TodoApp.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Platform Solution="Debug|ARM64" Project="x64" />
+    <Platform Solution="Release|ARM64" Project="ARM64" />
     <Deploy />
   </Project>
 </Solution>

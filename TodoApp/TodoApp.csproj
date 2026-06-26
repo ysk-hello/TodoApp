@@ -14,8 +14,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
-    <!-- マイグレーション実行時のみ一時的に追加 -->
-    <!--<WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>-->
+    <!-- マイグレーション実行時に一時的に無効化 -->
+    <!-- テスト実行時に一時的に無効化 -->
+    <WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
   </PropertyGroup>
 
   <ItemGroup>
