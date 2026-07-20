@@ -121,9 +121,9 @@
     <value>Add</value>
   </data>
   <data name="AppTitle" xml:space="preserve">
-    <value>TODO App</value>
+    <value>To-Do App</value>
   </data>
   <data name="NewTodoTextBox.PlaceholderText" xml:space="preserve">
-    <value>Enter new task...</value>
+    <value>Enter a new task...</value>
   </data>
 </root>

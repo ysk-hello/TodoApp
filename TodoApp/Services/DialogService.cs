@@ -14,8 +14,8 @@ public class DialogService : IDialogService
         {
             Title = title,
             Content = message,
-            PrimaryButtonText = "削除",
-            CloseButtonText = "キャンセル",
+            PrimaryButtonText = "Delete",
+            CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = _xamlRoot
         };

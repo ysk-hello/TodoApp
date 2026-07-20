@@ -6,17 +6,17 @@ namespace TodoApp.Controls;
 
 public sealed partial class TodoInputControl : UserControl
 {
-    // プレースホルダー
+    // Placeholder
     public static readonly DependencyProperty PlaceholderTextProperty =
         DependencyProperty.Register(nameof(PlaceholderText), typeof(string),
-            typeof(TodoInputControl), new PropertyMetadata("タスクを入力..."));
+            typeof(TodoInputControl), new PropertyMetadata("Enter a task..."));
     public string PlaceholderText
     {
         get => (string)GetValue(PlaceholderTextProperty);
         set => SetValue(PlaceholderTextProperty, value);
     }
 
-    // 入力テキスト
+    // The input text
     public static readonly DependencyProperty InputTextProperty =
         DependencyProperty.Register(nameof(InputText), typeof(string),
             typeof(TodoInputControl), new PropertyMetadata(string.Empty));
@@ -26,7 +26,7 @@ public sealed partial class TodoInputControl : UserControl
         set => SetValue(InputTextProperty, value);
     }
 
-    // 追加ボタンのコマンド
+    // The add button's command
     public static readonly DependencyProperty AddCommandProperty =
         DependencyProperty.Register(nameof(AddCommand), typeof(ICommand),
             typeof(TodoInputControl), new PropertyMetadata(null));
@@ -36,10 +36,10 @@ public sealed partial class TodoInputControl : UserControl
         set => SetValue(AddCommandProperty, value);
     }
 
-    // コンストラクタ
+    // Constructor
     public TodoInputControl() => this.InitializeComponent();
 
-    // Enter キーでも追加できるようにする
+    // Allow adding with the Enter key as well
     private void InputTextBox_KeyDown(object sender,
         Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
     {
