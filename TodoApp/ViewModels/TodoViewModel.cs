@@ -35,13 +35,13 @@ public partial class TodoViewModel : ObservableObject
             TodoItems.Clear();
             foreach (var item in items)
             {
-                // 各 TodoItem の変更を監視（チェックボックス操作を検知するため）
+                // Watch each TodoItem for changes (to detect checkbox interactions)
                 item.PropertyChanged += OnTodoItemPropertyChanged;
                 TodoItems.Add(item);
             }
-            _logger.Info("TODOリスト読み込み完了: {Count}件", items.Count);
+            _logger.Info("Finished loading the to-do list: {Count} items", items.Count);
         }
-        catch (Exception ex) { _logger.Error(ex, "読み込みに失敗しました"); }
+        catch (Exception ex) { _logger.Error(ex, "Failed to load the to-do list"); }
     }
 
     [RelayCommand(CanExecute = nameof(CanAddTodo))]
@@ -56,9 +56,9 @@ public partial class TodoViewModel : ObservableObject
             item.PropertyChanged += OnTodoItemPropertyChanged;
             TodoItems.Add(item);
             NewTodoTitle = string.Empty;
-            _logger.Info("TODO追加完了: Id={TodoId}, Title={TodoTitle}", item.Id, item.Title);
+            _logger.Info("Added to-do: Id={TodoId}, Title={TodoTitle}", item.Id, item.Title);
         }
-        catch (Exception ex) { _logger.Error(ex, "TODO追加に失敗: {TodoTitle}", title); }
+        catch (Exception ex) { _logger.Error(ex, "Failed to add to-do: {TodoTitle}", title); }
     }
 
     private bool CanAddTodo() => !string.IsNullOrWhiteSpace(NewTodoTitle);
@@ -71,9 +71,9 @@ public partial class TodoViewModel : ObservableObject
             {
                 await _repository.UpdateAsync(item);
                 await _repository.SaveChangesAsync();
-                _logger.Info("TODO完了状態を更新: Id={TodoId}, IsCompleted={IsCompleted}", item.Id, item.IsCompleted);
+                _logger.Info("Updated completion state: Id={TodoId}, IsCompleted={IsCompleted}", item.Id, item.IsCompleted);
             }
-            catch (Exception ex) { _logger.Error(ex, "TODO更新に失敗: Id={TodoId}", item.Id); }
+            catch (Exception ex) { _logger.Error(ex, "Failed to update to-do: Id={TodoId}", item.Id); }
         }
     }
 
@@ -86,8 +86,8 @@ public partial class TodoViewModel : ObservableObject
             await _repository.DeleteAsync(item);
             await _repository.SaveChangesAsync();
             TodoItems.Remove(item);
-            _logger.Info("TODO削除完了: Id={TodoId}", item.Id);
+            _logger.Info("Deleted to-do: Id={TodoId}", item.Id);
         }
-        catch (Exception ex) { _logger.Error(ex, "TODO削除に失敗: Id={TodoId}", item.Id); }
+        catch (Exception ex) { _logger.Error(ex, "Failed to delete to-do: Id={TodoId}", item.Id); }
     }
 }

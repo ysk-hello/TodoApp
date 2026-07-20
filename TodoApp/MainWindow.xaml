@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:TodoApp.Models"
-    Title="TODO アプリ">
+    Title="To-Do App">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -12,26 +12,26 @@
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>  <!-- ヘッダー -->
-            <RowDefinition Height="Auto"/>  <!-- 入力 -->
-            <RowDefinition Height="*"/>     <!-- リスト（残り全部） -->
+            <RowDefinition Height="Auto"/>  <!-- Header -->
+            <RowDefinition Height="Auto"/>  <!-- Input -->
+            <RowDefinition Height="*"/>     <!-- List (all remaining space) -->
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="TODO アプリ"
+        <TextBlock Grid.Row="0" Text="To-Do App"
                    FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"/>
 
         <Border Grid.Row="1"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 CornerRadius="8" Padding="12" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBox PlaceholderText="新しいタスクを入力..."
+                <TextBox PlaceholderText="Enter a new task..."
                          Text="{x:Bind ViewModel.NewTodoTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                          MaxLength="200" MinWidth="300"/>
                 <Button Style="{StaticResource AccentButtonStyle}"
                         Command="{x:Bind ViewModel.AddTodoCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE710;" FontSize="14"/>
-                        <TextBlock Text="追加"/>
+                        <TextBlock Text="Add"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -59,7 +59,7 @@
                                       VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="1" Text="{x:Bind Title, Mode=OneWay}"
                                        VerticalAlignment="Center" TextWrapping="Wrap"/>
-                            <Button Grid.Column="2" Content="削除" Tag="{x:Bind}"
+                            <Button Grid.Column="2" Content="Delete" Tag="{x:Bind}"
                                     Style="{StaticResource DeleteButtonStyle}"
                                     Click="DeleteButton_Click" VerticalAlignment="Center"/>
                         </Grid>

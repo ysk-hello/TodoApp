@@ -18,16 +18,16 @@ public sealed partial class MainWindow : Window
         this.Activated += OnFirstActivated;
     }
 
-    // 起動時の初回アクティブ化でのみ初期化する。
-    // 一度実行したら自身を購読解除し、以降の再アクティブ化では呼ばれないようにする。
+    // Initialize only on the first activation at startup.
+    // Once it has run, unsubscribe itself so it isn't called on subsequent reactivations.
     private async void OnFirstActivated(object sender, WindowActivatedEventArgs e)
     {
         this.Activated -= OnFirstActivated;
         await ViewModel.InitializeAsync();
     }
 
-    // DataTemplate 内は TodoItem スコープのため ViewModel に直接アクセスできない
-    // コードビハインドで DeleteTodoCommand への橋渡しを行う
+    // Inside a DataTemplate the scope is TodoItem, so the ViewModel isn't directly accessible.
+    // The code-behind bridges the call over to DeleteTodoCommand.
     private void DeleteButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: TodoItem item })

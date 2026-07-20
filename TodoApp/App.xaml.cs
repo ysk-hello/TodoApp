@@ -17,7 +17,7 @@ public partial class App : Application
     {
         this.InitializeComponent();
         LogManager.Setup().LoadConfigurationFromFile("nlog.config");
-        _logger.Info("TODOアプリを起動しました。バージョン: {Version}",
+        _logger.Info("To-Do app started. Version: {Version}",
             System.Reflection.Assembly.GetExecutingAssembly().GetName().Version);
 
         var services = new ServiceCollection();
