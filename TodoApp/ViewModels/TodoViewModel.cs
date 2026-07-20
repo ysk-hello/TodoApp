@@ -7,11 +7,11 @@ namespace TodoApp.ViewModels;
 
 public partial class TodoViewModel : ObservableObject
 {
-    // UIに自動通知するTODO一覧
+    // The to-do list, which notifies the UI automatically
     public ObservableCollection<TodoItem> TodoItems { get; } = new();
 
-    // [ObservableProperty] により NewTodoTitle プロパティが自動生成される
-    // [NotifyCanExecuteChangedFor] により NewTodoTitle 変化時に AddTodoCommand を再評価する
+    // [ObservableProperty] generates the NewTodoTitle property
+    // [NotifyCanExecuteChangedFor] re-evaluates AddTodoCommand when NewTodoTitle changes
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AddTodoCommand))]
     private string _newTodoTitle = string.Empty;

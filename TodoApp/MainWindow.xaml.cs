@@ -11,8 +11,8 @@ public sealed partial class MainWindow : Window
 
     public MainWindow() => this.InitializeComponent();
 
-    // DataTemplate 内は TodoItem スコープのため ViewModel に直接アクセスできない
-    // コードビハインドで DeleteTodoCommand への橋渡しを行う
+    // Inside a DataTemplate the scope is TodoItem, so the ViewModel isn't directly accessible.
+    // The code-behind bridges the call over to DeleteTodoCommand.
     private void DeleteButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: TodoItem item })
