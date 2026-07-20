@@ -15,7 +15,7 @@ public class TodoDbContext : DbContext
         modelBuilder.Entity<TodoItem>(entity =>
         {
             entity.ToTable("TodoItems");
-            entity.HasIndex(e => e.IsCompleted);   // 完了フラグ検索を高速化
+            entity.HasIndex(e => e.IsCompleted);   // Speeds up searches on the completion flag
             entity.Property(e => e.CreatedAt)
                   .HasDefaultValueSql("datetime('now')");
         });

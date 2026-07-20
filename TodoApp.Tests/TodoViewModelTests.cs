@@ -27,15 +27,15 @@ public class TodoViewModelTests
     {
         var items = new List<TodoItem>
         {
-            new() { Id = 1, Title = "タスク1" },
-            new() { Id = 2, Title = "タスク2", IsCompleted = true }
+            new() { Id = 1, Title = "Task 1" },
+            new() { Id = 2, Title = "Task 2", IsCompleted = true }
         };
         _repo.Setup(r => r.GetAllAsync()).ReturnsAsync(items);
 
         await _vm.InitializeAsync();
 
         Assert.HasCount(2, _vm.TodoItems);
-        Assert.AreEqual("タスク1", _vm.TodoItems[0].Title);
+        Assert.AreEqual("Task 1", _vm.TodoItems[0].Title);
     }
 
     [TestMethod]
@@ -44,7 +44,7 @@ public class TodoViewModelTests
         await _vm.InitializeAsync();
         _vm.NewTodoTitle = string.Empty;
 
-        // 空タイトルではコマンドが実行不可（UIではボタンが無効化される）
+        // With an empty title the command can't execute (in the UI, the button is disabled)
         Assert.IsFalse(_vm.AddTodoCommand.CanExecute(null));
     }
 
@@ -52,11 +52,11 @@ public class TodoViewModelTests
     public async Task AddTodo_WhenTitleValid_AddsToRepository()
     {
         await _vm.InitializeAsync();
-        _vm.NewTodoTitle = "新しいタスク";
+        _vm.NewTodoTitle = "A new task";
 
         await _vm.AddTodoCommand.ExecuteAsync(null);
 
-        _repo.Verify(r => r.AddAsync(It.Is<TodoItem>(t => t.Title == "新しいタスク")), Times.Once);
+        _repo.Verify(r => r.AddAsync(It.Is<TodoItem>(t => t.Title == "A new task")), Times.Once);
         Assert.HasCount(1, _vm.TodoItems);
         Assert.AreEqual(string.Empty, _vm.NewTodoTitle);
     }

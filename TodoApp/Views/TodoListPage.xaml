@@ -15,8 +15,8 @@
     <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>  <!-- InfoBar -->
-            <RowDefinition Height="Auto"/>  <!-- 入力エリア -->
-            <RowDefinition Height="*"/>     <!-- リスト -->
+            <RowDefinition Height="Auto"/>  <!-- Input area -->
+            <RowDefinition Height="*"/>     <!-- List -->
         </Grid.RowDefinitions>
 
         <InfoBar Grid.Row="0"
@@ -30,13 +30,13 @@
             InputText="{x:Bind ViewModel.NewTodoTitle, Mode=TwoWay}"
             AddCommand="{x:Bind ViewModel.AddTodoCommand}"/>
 
-        <!-- ローディング中はプログレスリングを表示 -->
+        <!-- Show a progress ring while loading -->
         <ProgressRing Grid.Row="2" IsActive="True" Width="64" Height="64"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
                       Visibility="{x:Bind ViewModel.IsLoading,
                           Converter={StaticResource BoolToVisibility}, Mode=OneWay}"/>
 
-        <!-- ローディング完了後にTODOリストを表示 -->
+        <!-- Show the to-do list once loading is complete -->
         <Border Grid.Row="2"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 CornerRadius="8" Padding="12"
@@ -61,7 +61,7 @@
                                       VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="1" Text="{x:Bind Title, Mode=OneWay}"
                                        VerticalAlignment="Center" TextWrapping="Wrap"/>
-                            <Button Grid.Column="2" Content="削除" Tag="{x:Bind}"
+                            <Button Grid.Column="2" Content="Delete" Tag="{x:Bind}"
                                     Style="{StaticResource DeleteButtonStyle}"
                                     Click="DeleteButton_Click" VerticalAlignment="Center"/>
                         </Grid>
@@ -71,8 +71,8 @@
         </Border>
 
         <TeachingTip x:Name="AddButtonTip" Target="{x:Bind AddButton}"
-                     Title="TODOを追加しよう"
-                     Subtitle="テキストを入力してこのボタンを押すと、TODOが追加されます。"
+                     Title="Add your first to-do"
+                     Subtitle="Type some text and press this button to add a to-do."
                      PreferredPlacement="Bottom" IsLightDismissEnabled="True"/>
     </Grid>
 </Page>

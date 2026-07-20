@@ -6,12 +6,12 @@
 
     <ScrollViewer Padding="24">
         <StackPanel Spacing="24" MaxWidth="600" HorizontalAlignment="Left">
-            <TextBlock Text="設定" FontSize="28" FontWeight="SemiBold"/>
+            <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold"/>
 
-            <ToggleSwitch Header="完了済みTODOを表示する"
+            <ToggleSwitch Header="Show completed to-dos"
                           IsOn="{x:Bind ViewModel.ShowCompleted, Mode=TwoWay}"/>
 
-            <Button Content="設定を保存" Style="{StaticResource AccentButtonStyle}"
+            <Button Content="Save settings" Style="{StaticResource AccentButtonStyle}"
                     Command="{x:Bind ViewModel.SaveCommand}"/>
         </StackPanel>
     </ScrollViewer>

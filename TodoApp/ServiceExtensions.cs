@@ -26,7 +26,7 @@ public static class ServiceExtensions
     private static string GetConnectionString()
     {
         var appDir = Windows.Storage.ApplicationData.Current.LocalFolder.Path;
-        Directory.CreateDirectory(appDir);  // フォルダ作成（既存でも例外なし）
+        Directory.CreateDirectory(appDir);  // Create the folder (no exception if it exists)
         var dbPath = Path.Combine(appDir, "todo.db");
         return $"Data Source={dbPath}";
     }
